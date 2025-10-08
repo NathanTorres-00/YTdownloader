@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Download, AlertCircle, Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import { Download, AlertCircle, Loader2, Sparkles, Shield, Zap, Link2 } from 'lucide-react';
 
 export default function YouTubeDownloader() {
   const [url, setUrl] = useState('');
@@ -7,7 +7,7 @@ export default function YouTubeDownloader() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  const extractVideoId = (url) => {
+  const extractVideoId = (url: string) => {
     const patterns = [
       /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/,
       /^([a-zA-Z0-9_-]{11})$/
@@ -79,72 +79,107 @@ export default function YouTubeDownloader() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 to-pink-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-2xl">
+    <div className="min-h-screen relative overflow-hidden flex items-center justify-center p-4">
+      {/* Animated Gradient Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-500 via-pink-500 to-red-500 animate-gradient-xy"></div>
+
+      {/* Floating Shapes */}
+      <div className="absolute top-20 left-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+      <div className="absolute top-40 right-10 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+      <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+
+      {/* Glassmorphic Card */}
+      <div className="relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl shadow-2xl p-8 w-full max-w-2xl z-10 animate-fade-in">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-red-500 rounded-full mb-4">
-            <Download className="w-8 h-8 text-white" />
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-red-500 to-pink-600 rounded-full mb-4 shadow-lg animate-bounce-slow">
+            <Download className="w-10 h-10 text-white drop-shadow-lg" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">
-            YouTube to MP4 Downloader
+          <h1 className="text-4xl font-bold text-white mb-3 drop-shadow-lg">
+            YouTube Downloader
           </h1>
-          <p className="text-gray-600">
-            Download your favorite YouTube videos in MP4 format
+          <p className="text-white/90 text-lg drop-shadow-md">
+            Download your favorite videos in stunning quality ✨
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-6">
           <div>
-            <label htmlFor="url" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="url" className="block text-sm font-semibold text-white/90 mb-3">
               YouTube URL
             </label>
-            <input
-              id="url"
-              type="text"
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://www.youtube.com/watch?v=..."
-              className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-red-500 transition-colors"
-              disabled={loading}
-            />
+            <div className="relative">
+              <Link2 className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60" />
+              <input
+                id="url"
+                type="text"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="Paste your YouTube link here..."
+                className="w-full pl-12 pr-4 py-4 backdrop-blur-md bg-white/20 border-2 border-white/30 rounded-xl text-white placeholder-white/50 focus:outline-none focus:border-white/60 focus:bg-white/25 transition-all duration-300 shadow-lg"
+                disabled={loading}
+              />
+            </div>
           </div>
 
           <button
             onClick={handleDownload}
             disabled={loading}
-            className="w-full bg-red-500 hover:bg-red-600 disabled:bg-gray-400 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2"
+            className="w-full bg-gradient-to-r from-red-500 via-pink-500 to-purple-500 hover:from-red-600 hover:via-pink-600 hover:to-purple-600 disabled:from-gray-400 disabled:to-gray-500 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 flex items-center justify-center gap-3 shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98] group"
           >
             {loading ? (
               <>
-                <Loader2 className="w-5 h-5 animate-spin" />
-                Processing...
+                <Loader2 className="w-6 h-6 animate-spin" />
+                <span className="text-lg">Processing...</span>
               </>
             ) : (
               <>
-                <Download className="w-5 h-5" />
-                Download Video
+                <Download className="w-6 h-6 group-hover:animate-bounce" />
+                <span className="text-lg">Download Video</span>
               </>
             )}
           </button>
 
           {error && (
-            <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded">
-              <div className="flex items-start">
-                <AlertCircle className="w-5 h-5 text-red-500 mr-2 flex-shrink-0 mt-0.5" />
-                <p className="text-red-700 text-sm">{error}</p>
+            <div className="backdrop-blur-md bg-red-500/20 border-2 border-red-400/50 p-4 rounded-xl animate-slide-in">
+              <div className="flex items-start gap-3">
+                <AlertCircle className="w-6 h-6 text-red-200 flex-shrink-0 mt-0.5" />
+                <p className="text-white font-medium">{error}</p>
               </div>
             </div>
           )}
 
           {success && (
-            <div className="bg-green-50 border-l-4 border-green-500 p-4 rounded">
-              <p className="text-green-700 text-sm font-medium">{success}</p>
+            <div className="backdrop-blur-md bg-green-500/20 border-2 border-green-400/50 p-4 rounded-xl animate-slide-in">
+              <div className="flex items-center gap-3">
+                <Sparkles className="w-6 h-6 text-green-200" />
+                <p className="text-white font-medium">{success}</p>
+              </div>
             </div>
           )}
 
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
-            <h3 className="font-semibold text-blue-900 mb-2 text-sm">How to use:</h3>
-            <ol className="text-sm text-blue-800 space-y-1 list-decimal list-inside">
+          {/* Features Section */}
+          <div className="grid grid-cols-3 gap-4 mt-6">
+            <div className="backdrop-blur-md bg-white/10 border border-white/20 rounded-xl p-4 text-center hover:bg-white/20 transition-all duration-300">
+              <Zap className="w-8 h-8 text-yellow-300 mx-auto mb-2" />
+              <p className="text-white font-semibold text-sm">Lightning Fast</p>
+            </div>
+            <div className="backdrop-blur-md bg-white/10 border border-white/20 rounded-xl p-4 text-center hover:bg-white/20 transition-all duration-300">
+              <Sparkles className="w-8 h-8 text-purple-300 mx-auto mb-2" />
+              <p className="text-white font-semibold text-sm">HD Quality</p>
+            </div>
+            <div className="backdrop-blur-md bg-white/10 border border-white/20 rounded-xl p-4 text-center hover:bg-white/20 transition-all duration-300">
+              <Shield className="w-8 h-8 text-green-300 mx-auto mb-2" />
+              <p className="text-white font-semibold text-sm">100% Secure</p>
+            </div>
+          </div>
+
+          {/* How to Use */}
+          <div className="backdrop-blur-md bg-white/5 border border-white/20 rounded-xl p-5 mt-4">
+            <h3 className="font-bold text-white mb-3 text-base flex items-center gap-2">
+              <Download className="w-5 h-5" />
+              How to use:
+            </h3>
+            <ol className="text-sm text-white/80 space-y-2 list-decimal list-inside">
               <li>Copy the YouTube video URL from your browser</li>
               <li>Paste it into the input field above</li>
               <li>Click "Download Video" and wait for processing</li>
@@ -152,7 +187,7 @@ export default function YouTubeDownloader() {
             </ol>
           </div>
 
-          <p className="text-xs text-gray-500 text-center mt-4">
+          <p className="text-xs text-white/60 text-center mt-6 italic">
             Note: Please respect copyright laws and only download videos you have permission to use.
           </p>
         </div>
